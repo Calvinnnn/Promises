@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .header{
+            visibility: hidden;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 class="header" id="item1">Item1</h1>
+    <h1 class="header" id="item2">Item2</h1>
+    <h1 class="header" id="item3">Item3</h1>
+    <h1 class="header" id="item4">Item4</h1>
+    
+
+    <script>
+        new Promise((resolve)=>{
+            setTimeout(()=>{
+                document.getElementById("item1").style.visibility="visible";
+                resolve();
+            },1000);
+            
+        }).then(()=>{
+            return new Promise((resolve)=>{
+                setTimeout(()=>{
+                document.getElementById("item2").style.visibility="visible";
+                resolve();
+                },1000)
+            })
+            
+        }).then(()=>{
+            return new Promise((resolve)=>{
+                setTimeout(()=>{
+                document.getElementById("item3").style.visibility="visible";
+                resolve()
+                },1000)
+            })
+            
+        }).then(()=>{
+            setTimeout(()=>{
+                document.getElementById("item4").style.visibility="visible";
+                
+            },1000);
+        })
+
+    </script>
+</body>
+</html>
